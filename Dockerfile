@@ -1,4 +1,4 @@
-FROM palamar/mx-php-fpm:8.3 
+FROM palamar/mx-php-fpm:8.4 
 RUN apk add --no-cache --virtual .build-deps \
     g++ \
     autoconf \ 
