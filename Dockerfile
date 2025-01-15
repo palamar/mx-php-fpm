@@ -1,4 +1,4 @@
-FROM php:8.1-fpm-alpine
+FROM php:8.2-fpm-alpine
 RUN apk update --no-cache \
     apk upgrade \
     && apk add --no-cache \
@@ -17,6 +17,7 @@ RUN apk update --no-cache \
         gettext \
         libltdl \
         oniguruma \
+        linux-headers \
     && apk add --no-cache --virtual .build-deps \
         g++ \
         readline-dev \
@@ -67,4 +68,3 @@ RUN docker-php-ext-install  \
     && apk del --no-cache .build-deps \
     && rm -rf /tmp/* /var/cache/* /var/www/* /usr/src/php.tar.xz /usr/local/bin/phpdbg
 EXPOSE 9000
-
