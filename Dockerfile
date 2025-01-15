@@ -1,4 +1,4 @@
-FROM php:8.2-fpm-alpine
+FROM php:8.3-fpm-alpine
 RUN apk update --no-cache \
     apk upgrade \
     && apk add --no-cache \
@@ -17,7 +17,6 @@ RUN apk update --no-cache \
         gettext \
         libltdl \
         oniguruma \
-        linux-headers \
     && apk add --no-cache --virtual .build-deps \
         g++ \
         readline-dev \
@@ -35,6 +34,7 @@ RUN apk update --no-cache \
         make \
         gettext-dev \
         oniguruma-dev \
+        linux-headers \
     && docker-php-ext-configure intl --enable-intl \
     && docker-php-ext-install intl \
     && docker-php-ext-configure bcmath --enable-bcmath \
