@@ -1,14 +1,13 @@
-FROM palamar/mx-php-fpm:8.4 
+FROM palamar/mx-php-fpm:8.5
 RUN apk add --no-cache --virtual .build-deps \
     g++ \
-    autoconf \ 
+    autoconf \
     make \
     linux-headers \
     && pecl install xdebug \
     && docker-php-ext-enable xdebug \
     && docker-php-source delete \
-    && apk del --no-cache .build-deps \ 
+    && apk del --no-cache .build-deps \
     && rm -rf /tmp/* /var/cache/* /var/www/* /usr/src/php.tar.xz /usr/local/bin/phpdbg
 
-EXPOSE 9000 
- 
+EXPOSE 9000
