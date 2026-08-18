@@ -1,4 +1,4 @@
-FROM php:8.4-fpm-alpine
+FROM php:8.5-fpm-alpine
 RUN apk update --no-cache \
     apk upgrade \
     && apk add --no-cache \
@@ -17,6 +17,8 @@ RUN apk update --no-cache \
         gettext \
         libltdl \
         oniguruma \
+        lexbor \
+        php85-dom \
     && apk add --no-cache --virtual .build-deps \
         g++ \
         readline-dev \
@@ -35,6 +37,7 @@ RUN apk update --no-cache \
         gettext-dev \
         oniguruma-dev \
         linux-headers \
+        lexbor-dev \
     && docker-php-ext-configure intl --enable-intl \
     && docker-php-ext-install intl \
     && docker-php-ext-configure bcmath --enable-bcmath \
@@ -52,7 +55,6 @@ RUN apk update --no-cache \
         xml \
         xsl \
         soap \
-        dom \
         zip \
         pdo \
         pdo_mysql \
@@ -60,7 +62,6 @@ RUN apk update --no-cache \
         bz2 \
         curl \
         gd \
-        opcache \
     && pecl install redis \
     && docker-php-ext-enable redis \
     && docker-php-source delete \
