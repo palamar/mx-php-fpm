@@ -44,17 +44,16 @@ RUN apk update --no-cache \
     && docker-php-ext-configure pcntl --enable-pcntl \
     && docker-php-ext-configure mbstring --enable-mbstring \
     && docker-php-ext-install \
+        ftp \
         bcmath \
         sockets \
-	mbstring \
+    	mbstring \
         simplexml \
         xml \
         xsl \
         soap \
-        dom
-RUN docker-php-ext-install \
-        zip
-RUN docker-php-ext-install  \
+        dom \
+        zip \
         pdo \
         pdo_mysql \
         gettext \
